@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useForm, Controller } from "react-hook-form";
+import { Link } from "react-router-dom";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import {
@@ -202,7 +203,13 @@ export default function LoginPage() {
                     <AlertTitle>Demo sign-in successful</AlertTitle>
                     <AlertDescription>
                       Authentication is simulated — no credentials were
-                      verified. The MFA verification screen comes next.
+                      verified.{" "}
+                      <Link
+                        to="/mfa-verification"
+                        className="font-medium underline-offset-4 hover:underline"
+                      >
+                        Continue to MFA verification →
+                      </Link>
                     </AlertDescription>
                   </Alert>
                 )}
