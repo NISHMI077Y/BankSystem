@@ -1,1 +1,63 @@
-# BankSystem
+# NEXUS BANK — Smart Digital Banking & Financial Intelligence Platform
+
+A **simulated** digital banking web application built as a full-stack portfolio project.
+It never connects to real bank accounts and never moves real money — all customers,
+accounts, and transactions are fictional.
+
+## Tech stack
+
+| Layer     | Technologies |
+|-----------|--------------|
+| Frontend  | React 19, TypeScript, Vite, Tailwind CSS, shadcn/ui, Recharts, TanStack Query, Axios, React Hook Form, Zod |
+| Backend   | Java 21, Spring Boot 3, Spring Security, JWT, Spring Data JPA, Hibernate *(planned)* |
+| Database  | PostgreSQL, Redis *(planned)* |
+| Cloud     | AWS, Docker, GitHub Actions, Git & GitHub |
+| AI        | LLM API integration through the backend — financial insights & banking assistant |
+
+## Repository structure
+
+```
+frontend/   React 19 + TypeScript + Vite (this repo, in progress)
+backend/    Spring Boot API (planned)
+```
+
+## Getting started (frontend)
+
+```bash
+cd frontend
+npm install
+npm run dev        # http://localhost:5173
+```
+
+Other scripts: `npm run typecheck`, `npm run build`.
+
+## Design system
+
+Premium fintech palette, defined once in `frontend/src/index.css` (Tailwind v4 `@theme`):
+
+| Token        | Value     | Usage |
+|--------------|-----------|-------|
+| Navy         | `#14213D` | Primary text, brand panels, dark surfaces |
+| Blue         | `#3B82F6` | Primary actions, accents, highlights |
+| Background   | `#F5F7FB` | App background |
+| White        | `#FFFFFF` | Cards and surfaces |
+| Typography   | Inter     | Whole application |
+
+Reusable shadcn/ui-style components live in `frontend/src/components/ui/`.
+
+## Screen roadmap (one screen at a time)
+
+- [x] **01 — Authentication / Login** (demo sign-in, password visibility, demo credentials)
+- [x] **02 — MFA verification step** (6-digit OTP, resend countdown, trust device, mock verifier)
+- [ ] 03 — Customer dashboard
+- [ ] 04 — Accounts & transaction history
+- [ ] 05 — Money transfers & beneficiaries
+- [ ] 06 — Financial analytics, budgets, savings goals
+- [ ] 07 — AI banking assistant
+- [ ] 08 — Employee portal (customers, verification, fraud, disputes)
+- [ ] 09 — Super admin portal (employees, monitoring, fraud rules, audit logs)
+
+## Disclaimer
+
+This is an educational and portfolio project. All data is fictional. It must not be used
+for real banking activity of any kind.
