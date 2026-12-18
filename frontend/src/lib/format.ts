@@ -35,3 +35,14 @@ export function formatCompactLKR(value: number): string {
   if (Math.abs(value) >= 1000) return `${Math.round(value / 1000)}k`;
   return String(value);
 }
+
+/** "18 Dec 2026, 07:21" */
+export function formatDateTime(date: Date): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date);
+}

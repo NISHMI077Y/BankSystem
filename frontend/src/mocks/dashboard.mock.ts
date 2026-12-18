@@ -32,7 +32,7 @@ export const MOCK_NOTIFICATIONS: NotificationItem[] = [
     title: "Scheduled payment due tomorrow",
     description: "LKR 12,500.00 loan instalment · Auto-pay enabled",
     time: "1 hr ago",
-    route: "/dashboard/transfers",
+    route: "/transfers",
     read: false,
   },
   {

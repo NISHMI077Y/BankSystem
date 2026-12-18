@@ -23,7 +23,7 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { label: "Overview", path: "/dashboard", icon: LayoutDashboard },
   { label: "My Accounts", path: "/accounts", icon: Wallet },
-  { label: "Transfer Money", path: "/dashboard/transfers", icon: ArrowLeftRight },
+  { label: "Transfer Money", path: "/transfers", icon: ArrowLeftRight },
   { label: "Beneficiaries", path: "/dashboard/beneficiaries", icon: UserPlus },
   { label: "Transactions", path: "/dashboard/transactions", icon: Receipt },
   { label: "Financial Analytics", path: "/dashboard/analytics", icon: BarChart3 },
