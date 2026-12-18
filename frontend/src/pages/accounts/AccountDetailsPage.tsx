@@ -139,7 +139,7 @@ export default function AccountDetailsPage() {
 
           <div className="flex flex-wrap items-center gap-2">
             <Button asChild>
-              <Link to="/dashboard/transfers">
+              <Link to="/transfers">
                 <ArrowLeftRight aria-hidden="true" />
                 Quick transfer
               </Link>

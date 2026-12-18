@@ -244,8 +244,7 @@ async function main() {
   );
   ok(Boolean(linkByText("Quick transfer")), "quick transfer action present");
   ok(
-    linkByText("Quick transfer")?.getAttribute("href") ===
-      "/dashboard/transfers",
+    linkByText("Quick transfer")?.getAttribute("href") === "/transfers",
     "quick transfer points to transfers route",
   );
   await waitFor(
