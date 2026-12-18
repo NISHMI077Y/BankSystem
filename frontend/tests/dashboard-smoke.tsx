@@ -324,8 +324,8 @@ async function main() {
   );
   const drawer = doc.querySelector('[role="dialog"]')!;
   ok(
-    drawer.querySelectorAll('a[href^="/dashboard"]').length >= 10,
-    "drawer contains navigation links",
+    drawer.querySelectorAll("a").length >= 11,
+    "drawer contains all navigation links",
   );
   await clickAndSettle(
     doc.querySelector<HTMLButtonElement>(

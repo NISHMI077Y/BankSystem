@@ -50,7 +50,7 @@ Reusable shadcn/ui-style components live in `frontend/src/components/ui/`.
 - [x] **01 — Authentication / Login** (demo sign-in, password visibility, demo credentials)
 - [x] **02 — MFA verification step** (6-digit OTP, resend countdown, trust device, mock verifier)
 - [x] **03 — Customer dashboard** (sidebar, top bar, summary cards, accounts, 6-month chart, transactions, quick actions — module routes are marked placeholders)
-- [ ] 04 — Accounts & transaction history
+- [x] **04 — Accounts module** (list with search/filter, details, activity with filters, statements with preview + mock CSV download — full transaction-history screen still pending)
 - [ ] 05 — Money transfers & beneficiaries
 - [ ] 06 — Financial analytics, budgets, savings goals
 - [ ] 07 — AI banking assistant

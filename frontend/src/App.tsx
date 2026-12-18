@@ -9,13 +9,16 @@ import {
   Settings,
   Sparkles,
   UserPlus,
-  Wallet,
 } from "lucide-react";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import DashboardPage from "@/pages/DashboardPage";
 import LoginPage from "@/pages/LoginPage";
 import MfaVerificationPage from "@/pages/MfaVerificationPage";
 import PlaceholderPage from "@/pages/PlaceholderPage";
+import AccountsListPage from "@/pages/accounts/AccountsListPage";
+import AccountDetailsPage from "@/pages/accounts/AccountDetailsPage";
+import AccountActivityPage from "@/pages/accounts/AccountActivityPage";
+import AccountStatementsPage from "@/pages/accounts/AccountStatementsPage";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -35,20 +38,14 @@ export default function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/mfa-verification" element={<MfaVerificationPage />} />
 
-          <Route path="/dashboard" element={<DashboardLayout />}>
-            <Route index element={<DashboardPage />} />
+          <Route element={<DashboardLayout />}>
+            <Route path="/dashboard" element={<DashboardPage />} />
             <Route
-              path="accounts"
-              element={
-                <PlaceholderPage
-                  title="My Accounts"
-                  description="Account details, statements and balance history."
-                  icon={Wallet}
-                />
-              }
+              path="/dashboard/accounts"
+              element={<Navigate to="/accounts" replace />}
             />
             <Route
-              path="transfers"
+              path="/dashboard/transfers"
               element={
                 <PlaceholderPage
                   title="Transfer Money"
@@ -58,7 +55,7 @@ export default function App() {
               }
             />
             <Route
-              path="beneficiaries"
+              path="/dashboard/beneficiaries"
               element={
                 <PlaceholderPage
                   title="Beneficiaries"
@@ -68,7 +65,7 @@ export default function App() {
               }
             />
             <Route
-              path="transactions"
+              path="/dashboard/transactions"
               element={
                 <PlaceholderPage
                   title="Transactions"
@@ -78,7 +75,7 @@ export default function App() {
               }
             />
             <Route
-              path="analytics"
+              path="/dashboard/analytics"
               element={
                 <PlaceholderPage
                   title="Financial Analytics"
@@ -88,7 +85,7 @@ export default function App() {
               }
             />
             <Route
-              path="budgets"
+              path="/dashboard/budgets"
               element={
                 <PlaceholderPage
                   title="Budget Management"
@@ -98,7 +95,7 @@ export default function App() {
               }
             />
             <Route
-              path="savings"
+              path="/dashboard/savings"
               element={
                 <PlaceholderPage
                   title="Savings Goals"
@@ -108,7 +105,7 @@ export default function App() {
               }
             />
             <Route
-              path="assistant"
+              path="/dashboard/assistant"
               element={
                 <PlaceholderPage
                   title="AI Assistant"
@@ -118,7 +115,7 @@ export default function App() {
               }
             />
             <Route
-              path="settings"
+              path="/dashboard/settings"
               element={
                 <PlaceholderPage
                   title="Settings"
@@ -126,6 +123,21 @@ export default function App() {
                   icon={Settings}
                 />
               }
+            />
+
+            {/* Account management module */}
+            <Route path="/accounts" element={<AccountsListPage />} />
+            <Route
+              path="/accounts/:accountId"
+              element={<AccountDetailsPage />}
+            />
+            <Route
+              path="/accounts/:accountId/activity"
+              element={<AccountActivityPage />}
+            />
+            <Route
+              path="/accounts/:accountId/statements"
+              element={<AccountStatementsPage />}
             />
           </Route>
 

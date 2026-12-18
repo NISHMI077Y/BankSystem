@@ -22,7 +22,7 @@ export interface NavItem {
 /** Primary sidebar navigation for the customer portal. */
 export const NAV_ITEMS: NavItem[] = [
   { label: "Overview", path: "/dashboard", icon: LayoutDashboard },
-  { label: "My Accounts", path: "/dashboard/accounts", icon: Wallet },
+  { label: "My Accounts", path: "/accounts", icon: Wallet },
   { label: "Transfer Money", path: "/dashboard/transfers", icon: ArrowLeftRight },
   { label: "Beneficiaries", path: "/dashboard/beneficiaries", icon: UserPlus },
   { label: "Transactions", path: "/dashboard/transactions", icon: Receipt },
