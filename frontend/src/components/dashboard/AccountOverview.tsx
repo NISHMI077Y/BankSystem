@@ -21,7 +21,7 @@ export function AccountOverview({ accounts }: { accounts: BankAccount[] }) {
           <CardDescription>Available balances</CardDescription>
         </div>
         <Button asChild variant="link" size="sm">
-          <Link to="/dashboard/accounts">View all</Link>
+          <Link to="/accounts">View all</Link>
         </Button>
       </CardHeader>
       <CardContent className="divide-y divide-border">
