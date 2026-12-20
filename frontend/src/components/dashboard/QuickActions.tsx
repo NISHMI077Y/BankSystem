@@ -20,7 +20,7 @@ const QUICK_ACTIONS: QuickAction[] = [
   {
     label: "Transfer Money",
     description: "Send funds",
-    path: "/dashboard/transfers",
+    path: "/transfers",
     icon: ArrowLeftRight,
   },
   {

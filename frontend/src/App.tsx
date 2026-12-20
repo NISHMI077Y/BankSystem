@@ -1,7 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import {
-  ArrowLeftRight,
   BarChart3,
   PieChart,
   PiggyBank,
@@ -19,6 +18,10 @@ import AccountsListPage from "@/pages/accounts/AccountsListPage";
 import AccountDetailsPage from "@/pages/accounts/AccountDetailsPage";
 import AccountActivityPage from "@/pages/accounts/AccountActivityPage";
 import AccountStatementsPage from "@/pages/accounts/AccountStatementsPage";
+import TransferMoneyPage from "@/pages/transfers/TransferMoneyPage";
+import TransferReviewPage from "@/pages/transfers/TransferReviewPage";
+import TransferSuccessPage from "@/pages/transfers/TransferSuccessPage";
+import TransferReceiptPage from "@/pages/transfers/TransferReceiptPage";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -46,13 +49,7 @@ export default function App() {
             />
             <Route
               path="/dashboard/transfers"
-              element={
-                <PlaceholderPage
-                  title="Transfer Money"
-                  description="Domestic transfers, scheduling and transfer limits."
-                  icon={ArrowLeftRight}
-                />
-              }
+              element={<Navigate to="/transfers" replace />}
             />
             <Route
               path="/dashboard/beneficiaries"
@@ -138,6 +135,18 @@ export default function App() {
             <Route
               path="/accounts/:accountId/statements"
               element={<AccountStatementsPage />}
+            />
+
+            {/* Money transfer module */}
+            <Route path="/transfers" element={<TransferMoneyPage />} />
+            <Route path="/transfers/review" element={<TransferReviewPage />} />
+            <Route
+              path="/transfers/success/:transferId"
+              element={<TransferSuccessPage />}
+            />
+            <Route
+              path="/transfers/receipt/:transferId"
+              element={<TransferReceiptPage />}
             />
           </Route>
 

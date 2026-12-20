@@ -277,18 +277,23 @@ async function main() {
 
   console.log("\n=== Screen 03: sidebar navigation + quick actions ===");
   await clickAndSettle(
-    findLink('nav[aria-label="Primary"] a[href="/dashboard/transfers"]')!,
-    250,
+    findLink('nav[aria-label="Primary"] a[href="/transfers"]')!,
+    400,
   );
-  ok(
-    win.location.pathname === "/dashboard/transfers" &&
-      (doc.body.textContent?.includes("Coming soon") ?? false),
-    "sidebar link navigates to marked placeholder",
+  await waitFor(
+    () =>
+      win.location.pathname === "/transfers" &&
+      (doc.body.textContent?.includes("Transfer Money") ?? false) &&
+      (doc.body.textContent?.includes("Simulated") ?? false),
+    "sidebar link opens the money transfer module",
   );
-  await clickAndSettle(findAnchor("Back to Overview")!, 300);
+  await clickAndSettle(
+    findLink('nav[aria-label="Primary"] a[href="/dashboard"]')!,
+    400,
+  );
   await waitFor(
     () => win.location.pathname === "/dashboard",
-    "Back to Overview returns to the dashboard",
+    "sidebar Overview returns to the dashboard",
   );
 
   await clickAndSettle(
