@@ -16,7 +16,12 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/EmptyState";
 import { formatLKR } from "@/lib/format";
-import { MOCK_BENEFICIARIES, TRANSFER_FEES, TRANSFER_TYPE_DESCRIPTIONS, TRANSFER_TYPE_LABELS } from "@/mocks/transfers.mock";
+import {
+  TRANSFER_FEES,
+  TRANSFER_TYPE_DESCRIPTIONS,
+  TRANSFER_TYPE_LABELS,
+} from "@/mocks/transfers.mock";
+import { listBeneficiariesSync } from "@/services/beneficiary.service";
 import { fetchAccounts } from "@/services/accounts.service";
 import {
   clearTransferDraft,
@@ -105,7 +110,7 @@ export default function TransferReviewPage() {
   const account = accountsQuery.data?.find(
     (candidate) => candidate.id === draft.sourceAccountId,
   );
-  const beneficiary = MOCK_BENEFICIARIES.find(
+  const beneficiary = listBeneficiariesSync().find(
     (candidate) => candidate.id === draft.beneficiaryId,
   );
   const fee = TRANSFER_FEES[draft.type];

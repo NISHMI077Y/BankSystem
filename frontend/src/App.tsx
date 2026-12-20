@@ -4,10 +4,8 @@ import {
   BarChart3,
   PieChart,
   PiggyBank,
-  Receipt,
   Settings,
   Sparkles,
-  UserPlus,
 } from "lucide-react";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import DashboardPage from "@/pages/DashboardPage";
@@ -18,6 +16,11 @@ import AccountsListPage from "@/pages/accounts/AccountsListPage";
 import AccountDetailsPage from "@/pages/accounts/AccountDetailsPage";
 import AccountActivityPage from "@/pages/accounts/AccountActivityPage";
 import AccountStatementsPage from "@/pages/accounts/AccountStatementsPage";
+import BeneficiariesListPage from "@/pages/beneficiaries/BeneficiariesListPage";
+import BeneficiaryCreatePage from "@/pages/beneficiaries/BeneficiaryCreatePage";
+import BeneficiaryDetailsPage from "@/pages/beneficiaries/BeneficiaryDetailsPage";
+import TransactionsHistoryPage from "@/pages/transactions/TransactionsHistoryPage";
+import TransactionDetailsPage from "@/pages/transactions/TransactionDetailsPage";
 import TransferMoneyPage from "@/pages/transfers/TransferMoneyPage";
 import TransferReviewPage from "@/pages/transfers/TransferReviewPage";
 import TransferSuccessPage from "@/pages/transfers/TransferSuccessPage";
@@ -53,23 +56,11 @@ export default function App() {
             />
             <Route
               path="/dashboard/beneficiaries"
-              element={
-                <PlaceholderPage
-                  title="Beneficiaries"
-                  description="Manage saved payees and verify new beneficiaries."
-                  icon={UserPlus}
-                />
-              }
+              element={<Navigate to="/beneficiaries" replace />}
             />
             <Route
               path="/dashboard/transactions"
-              element={
-                <PlaceholderPage
-                  title="Transactions"
-                  description="Search, filter and export your full transaction history."
-                  icon={Receipt}
-                />
-              }
+              element={<Navigate to="/transactions" replace />}
             />
             <Route
               path="/dashboard/analytics"
@@ -135,6 +126,24 @@ export default function App() {
             <Route
               path="/accounts/:accountId/statements"
               element={<AccountStatementsPage />}
+            />
+
+            {/* Beneficiary management module */}
+            <Route path="/beneficiaries" element={<BeneficiariesListPage />} />
+            <Route
+              path="/beneficiaries/new"
+              element={<BeneficiaryCreatePage />}
+            />
+            <Route
+              path="/beneficiaries/:beneficiaryId"
+              element={<BeneficiaryDetailsPage />}
+            />
+
+            {/* Transaction history module */}
+            <Route path="/transactions" element={<TransactionsHistoryPage />} />
+            <Route
+              path="/transactions/:transactionId"
+              element={<TransactionDetailsPage />}
             />
 
             {/* Money transfer module */}

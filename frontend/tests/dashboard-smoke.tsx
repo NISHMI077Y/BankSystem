@@ -244,13 +244,15 @@ async function main() {
   const notifItem = menuItem("Salary credit received");
   ok(Boolean(notifItem), "notification item clickable");
   await clickAndSettle(notifItem!, 250);
-  ok(
-    win.location.pathname === "/dashboard/transactions",
-    "notification navigates to its route",
-  );
-  ok(
-    doc.body.textContent?.includes("Coming soon"),
-    "transactions route shows marked placeholder",
+  await waitFor(
+    () =>
+      win.location.pathname === "/transactions" &&
+      Boolean(
+        doc.querySelector(
+          'input[placeholder="Search description or reference"]',
+        ),
+      ),
+    "notification opens the transaction history",
   );
 
   // Back to overview, then mark everything as read.
