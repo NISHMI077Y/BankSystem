@@ -5,17 +5,10 @@
 
 import type { TransferType } from "@/types/transfer.types";
 
-export interface Beneficiary {
-  id: string;
-  name: string;
-  bankName: string;
-  /** Masked account number, e.g. "•••• 9034". */
-  maskedAccount: string;
-  /** Internal = NEXUS BANK, external = another fictional bank. */
-  scope: "internal" | "external";
-  /** Unverified beneficiaries cannot be selected. */
-  verified: boolean;
-}
+/** Shared type re-exported for the transfer module (seed lives here). */
+import type { Beneficiary } from "@/types/beneficiary.types";
+
+export type { Beneficiary };
 
 export const MOCK_BENEFICIARIES: Beneficiary[] = [
   {
@@ -25,6 +18,7 @@ export const MOCK_BENEFICIARIES: Beneficiary[] = [
     maskedAccount: "•••• 9034",
     scope: "internal",
     verified: true,
+    createdAt: "2026-03-10",
   },
   {
     id: "ben-2",
@@ -33,6 +27,7 @@ export const MOCK_BENEFICIARIES: Beneficiary[] = [
     maskedAccount: "•••• 5512",
     scope: "internal",
     verified: true,
+    createdAt: "2026-04-22",
   },
   {
     id: "ben-3",
@@ -41,6 +36,7 @@ export const MOCK_BENEFICIARIES: Beneficiary[] = [
     maskedAccount: "•••• 7781",
     scope: "external",
     verified: true,
+    createdAt: "2026-05-05",
   },
   {
     id: "ben-4",
@@ -49,6 +45,7 @@ export const MOCK_BENEFICIARIES: Beneficiary[] = [
     maskedAccount: "•••• 3390",
     scope: "external",
     verified: false,
+    createdAt: "2026-06-18",
   },
 ];
 

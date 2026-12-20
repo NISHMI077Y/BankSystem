@@ -22,7 +22,7 @@ const STATUS_LABEL: Record<TransactionStatus, string> = {
   failed: "Failed",
 };
 
-function DirectionIcon({ direction }: { direction: Transaction["direction"] }) {
+export function DirectionIcon({ direction }: { direction: Transaction["direction"] }) {
   const isCredit = direction === "credit";
   const Icon = isCredit ? ArrowDownLeft : ArrowUpRight;
 
@@ -39,7 +39,7 @@ function DirectionIcon({ direction }: { direction: Transaction["direction"] }) {
   );
 }
 
-function Amount({ transaction }: { transaction: Transaction }) {
+export function Amount({ transaction }: { transaction: Transaction }) {
   const isCredit = transaction.direction === "credit";
 
   return (
@@ -55,7 +55,7 @@ function Amount({ transaction }: { transaction: Transaction }) {
   );
 }
 
-function StatusBadge({ status }: { status: TransactionStatus }) {
+export function StatusBadge({ status }: { status: TransactionStatus }) {
   return (
     <Badge variant={STATUS_VARIANT[status]}>{STATUS_LABEL[status]}</Badge>
   );

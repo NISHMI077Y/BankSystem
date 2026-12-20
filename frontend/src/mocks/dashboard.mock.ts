@@ -24,7 +24,7 @@ export const MOCK_NOTIFICATIONS: NotificationItem[] = [
     title: "Salary credit received",
     description: "LKR 185,000.00 from Acme Technologies Ltd",
     time: "2 min ago",
-    route: "/dashboard/transactions",
+    route: "/transactions",
     read: false,
   },
   {

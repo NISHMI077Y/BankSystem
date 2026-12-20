@@ -9,10 +9,10 @@
 
 import { MOCK_ACCOUNTS } from "@/mocks/accounts.mock";
 import {
-  MOCK_BENEFICIARIES,
   TRANSFER_FEES,
   TRANSFER_MAX_AMOUNT,
 } from "@/mocks/transfers.mock";
+import { listBeneficiariesSync } from "@/services/beneficiary.service";
 import type {
   TransferDraft,
   TransferRecord,
@@ -93,7 +93,7 @@ export async function executeTransfer(
       throw new Error("Source account not found.");
     }
 
-    const beneficiary = MOCK_BENEFICIARIES.find(
+    const beneficiary = listBeneficiariesSync().find(
       (candidate) => candidate.id === draft.beneficiaryId && candidate.verified,
     );
     if (!beneficiary) {

@@ -28,8 +28,8 @@ import {
   TRANSFER_MAX_AMOUNT,
   TRANSFER_TYPE_DESCRIPTIONS,
   TRANSFER_TYPE_LABELS,
-  MOCK_BENEFICIARIES,
 } from "@/mocks/transfers.mock";
+import { listBeneficiariesSync } from "@/services/beneficiary.service";
 import { setTransferDraft } from "@/services/transfer.service";
 import type { BankAccount } from "@/types/dashboard.types";
 import type { TransferFormValues, TransferType } from "@/types/transfer.types";
@@ -141,7 +141,8 @@ export default function TransferMoneyPage() {
   const selectedAccount = accounts.find(
     (account) => account.id === sourceAccountId,
   );
-  const selectedBeneficiary = MOCK_BENEFICIARIES.find(
+  const beneficiaries = listBeneficiariesSync();
+  const selectedBeneficiary = beneficiaries.find(
     (beneficiary) => beneficiary.id === beneficiaryId,
   );
   const amount = Number(amountRaw);
@@ -263,7 +264,7 @@ export default function TransferMoneyPage() {
                         aria-invalid={Boolean(errors.beneficiaryId) || undefined}
                       >
                         <option value="">Select a beneficiary</option>
-                        {MOCK_BENEFICIARIES.map((beneficiary) => (
+                        {beneficiaries.map((beneficiary) => (
                           <option
                             key={beneficiary.id}
                             value={beneficiary.id}
