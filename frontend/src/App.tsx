@@ -1,7 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import {
-  BarChart3,
   PieChart,
   PiggyBank,
   Settings,
@@ -16,6 +15,7 @@ import AccountsListPage from "@/pages/accounts/AccountsListPage";
 import AccountDetailsPage from "@/pages/accounts/AccountDetailsPage";
 import AccountActivityPage from "@/pages/accounts/AccountActivityPage";
 import AccountStatementsPage from "@/pages/accounts/AccountStatementsPage";
+import AnalyticsPage from "@/pages/analytics/AnalyticsPage";
 import BeneficiariesListPage from "@/pages/beneficiaries/BeneficiariesListPage";
 import BeneficiaryCreatePage from "@/pages/beneficiaries/BeneficiaryCreatePage";
 import BeneficiaryDetailsPage from "@/pages/beneficiaries/BeneficiaryDetailsPage";
@@ -64,13 +64,7 @@ export default function App() {
             />
             <Route
               path="/dashboard/analytics"
-              element={
-                <PlaceholderPage
-                  title="Financial Analytics"
-                  description="Spending breakdowns, trends and category insights."
-                  icon={BarChart3}
-                />
-              }
+              element={<Navigate to="/analytics" replace />}
             />
             <Route
               path="/dashboard/budgets"
@@ -127,6 +121,9 @@ export default function App() {
               path="/accounts/:accountId/statements"
               element={<AccountStatementsPage />}
             />
+
+            {/* Financial analytics module */}
+            <Route path="/analytics" element={<AnalyticsPage />} />
 
             {/* Beneficiary management module */}
             <Route path="/beneficiaries" element={<BeneficiariesListPage />} />

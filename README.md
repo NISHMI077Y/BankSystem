@@ -53,7 +53,7 @@ Reusable shadcn/ui-style components live in `frontend/src/components/ui/`.
 - [x] **04 — Accounts module** (list with search/filter, details, activity with filters, statements with preview + mock CSV download)
 - [x] **05 — Money transfers** (form with validation, review with fictional fee, simulated confirmation, downloadable receipt)
 - [x] **05b — Beneficiaries & transactions** (payee CRUD with confirmation dialog, full transaction history with search/date/category/status/direction filters, pagination, details pages, mock CSV export)
-- [ ] 06 — Financial analytics, budgets, savings goals
+- [x] **06 — Financial analytics** (12-month deterministic dataset, summary KPIs, income/expense line chart with 6M/12M + date-range filters, spending donut, category breakdown with progress bars, rule-based insights — budgets & savings goals still pending)
 - [ ] 07 — AI banking assistant
 - [ ] 08 — Employee portal (customers, verification, fraud, disputes)
 - [ ] 09 — Super admin portal (employees, monitoring, fraud rules, audit logs)

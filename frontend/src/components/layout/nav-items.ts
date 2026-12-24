@@ -26,7 +26,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Transfer Money", path: "/transfers", icon: ArrowLeftRight },
   { label: "Beneficiaries", path: "/beneficiaries", icon: UserPlus },
   { label: "Transactions", path: "/transactions", icon: Receipt },
-  { label: "Financial Analytics", path: "/dashboard/analytics", icon: BarChart3 },
+  { label: "Financial Analytics", path: "/analytics", icon: BarChart3 },
   { label: "Budget Management", path: "/dashboard/budgets", icon: PieChart },
   { label: "Savings Goals", path: "/dashboard/savings", icon: PiggyBank },
   { label: "AI Assistant", path: "/dashboard/assistant", icon: Sparkles },
