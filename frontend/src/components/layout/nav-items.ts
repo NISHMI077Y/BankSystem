@@ -29,7 +29,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Financial Analytics", path: "/analytics", icon: BarChart3 },
   { label: "Budget Management", path: "/budgets", icon: PieChart },
   { label: "Savings Goals", path: "/savings", icon: PiggyBank },
-  { label: "AI Assistant", path: "/dashboard/assistant", icon: Sparkles },
+  { label: "AI Assistant", path: "/assistant", icon: Sparkles },
   { label: "Settings", path: "/dashboard/settings", icon: Settings },
 ];
 
