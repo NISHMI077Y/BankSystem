@@ -38,7 +38,7 @@ const QUICK_ACTIONS: QuickAction[] = [
   {
     label: "Manage Budgets",
     description: "Set category limits",
-    path: "/dashboard/budgets",
+    path: "/budgets",
     icon: PieChart,
   },
 ];
