@@ -300,12 +300,12 @@ async function main() {
 
   await clickAndSettle(
     doc.querySelector<HTMLAnchorElement>(
-      'nav[aria-label="Quick actions"] a[href="/dashboard/budgets"]',
+      'nav[aria-label="Quick actions"] a[href="/budgets"]',
     )!,
     250,
   );
   ok(
-    win.location.pathname === "/dashboard/budgets" &&
+    win.location.pathname === "/budgets" &&
       (doc.body.textContent?.includes("Budget Management") ?? false),
     "quick action navigates to its route",
   );

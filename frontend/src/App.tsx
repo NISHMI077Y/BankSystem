@@ -1,11 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import {
-  PieChart,
-  PiggyBank,
-  Settings,
-  Sparkles,
-} from "lucide-react";
+import { Settings, Sparkles } from "lucide-react";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import DashboardPage from "@/pages/DashboardPage";
 import LoginPage from "@/pages/LoginPage";
@@ -16,6 +11,10 @@ import AccountDetailsPage from "@/pages/accounts/AccountDetailsPage";
 import AccountActivityPage from "@/pages/accounts/AccountActivityPage";
 import AccountStatementsPage from "@/pages/accounts/AccountStatementsPage";
 import AnalyticsPage from "@/pages/analytics/AnalyticsPage";
+import BudgetsPage from "@/pages/budgets/BudgetsPage";
+import NewBudgetPage from "@/pages/budgets/NewBudgetPage";
+import SavingsPage from "@/pages/savings/SavingsPage";
+import NewSavingsPage from "@/pages/savings/NewSavingsPage";
 import BeneficiariesListPage from "@/pages/beneficiaries/BeneficiariesListPage";
 import BeneficiaryCreatePage from "@/pages/beneficiaries/BeneficiaryCreatePage";
 import BeneficiaryDetailsPage from "@/pages/beneficiaries/BeneficiaryDetailsPage";
@@ -68,23 +67,11 @@ export default function App() {
             />
             <Route
               path="/dashboard/budgets"
-              element={
-                <PlaceholderPage
-                  title="Budget Management"
-                  description="Create monthly budgets and track category limits."
-                  icon={PieChart}
-                />
-              }
+              element={<Navigate to="/budgets" replace />}
             />
             <Route
               path="/dashboard/savings"
-              element={
-                <PlaceholderPage
-                  title="Savings Goals"
-                  description="Create goals, automate deposits and track progress."
-                  icon={PiggyBank}
-                />
-              }
+              element={<Navigate to="/savings" replace />}
             />
             <Route
               path="/dashboard/assistant"
@@ -124,6 +111,14 @@ export default function App() {
 
             {/* Financial analytics module */}
             <Route path="/analytics" element={<AnalyticsPage />} />
+
+            {/* Budget management module */}
+            <Route path="/budgets" element={<BudgetsPage />} />
+            <Route path="/budgets/new" element={<NewBudgetPage />} />
+
+            {/* Savings goals module */}
+            <Route path="/savings" element={<SavingsPage />} />
+            <Route path="/savings/new" element={<NewSavingsPage />} />
 
             {/* Beneficiary management module */}
             <Route path="/beneficiaries" element={<BeneficiariesListPage />} />
