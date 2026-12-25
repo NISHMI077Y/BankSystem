@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import { Settings, Sparkles } from "lucide-react";
+import { Settings } from "lucide-react";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import DashboardPage from "@/pages/DashboardPage";
 import LoginPage from "@/pages/LoginPage";
@@ -11,6 +11,7 @@ import AccountDetailsPage from "@/pages/accounts/AccountDetailsPage";
 import AccountActivityPage from "@/pages/accounts/AccountActivityPage";
 import AccountStatementsPage from "@/pages/accounts/AccountStatementsPage";
 import AnalyticsPage from "@/pages/analytics/AnalyticsPage";
+import AssistantPage from "@/pages/assistant/AssistantPage";
 import BudgetsPage from "@/pages/budgets/BudgetsPage";
 import NewBudgetPage from "@/pages/budgets/NewBudgetPage";
 import SavingsPage from "@/pages/savings/SavingsPage";
@@ -75,13 +76,7 @@ export default function App() {
             />
             <Route
               path="/dashboard/assistant"
-              element={
-                <PlaceholderPage
-                  title="AI Assistant"
-                  description="Conversational insights powered by your financial data."
-                  icon={Sparkles}
-                />
-              }
+              element={<Navigate to="/assistant" replace />}
             />
             <Route
               path="/dashboard/settings"
@@ -111,6 +106,9 @@ export default function App() {
 
             {/* Financial analytics module */}
             <Route path="/analytics" element={<AnalyticsPage />} />
+
+            {/* Informational AI banking assistant module */}
+            <Route path="/assistant" element={<AssistantPage />} />
 
             {/* Budget management module */}
             <Route path="/budgets" element={<BudgetsPage />} />
