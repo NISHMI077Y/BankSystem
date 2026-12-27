@@ -56,7 +56,7 @@ Reusable shadcn/ui-style components live in `frontend/src/components/ui/`.
 - [x] **06 — Financial analytics** (12-month deterministic dataset, summary KPIs, income/expense line chart with 6M/12M + date-range filters, spending donut, category breakdown with progress bars, rule-based insights)
 - [x] **06b — Budget management & savings goals** (monthly category budgets with derived spending, edit/history and limit warnings; savings goals with LKR progress, simulated contributions and completion states)
 - [x] **07 — AI banking assistant** (`/assistant`: deterministic mock chat, suggested questions, conversation history, clear/retry states, responsive design, and informational-only guardrails)
-- [ ] 08 — Employee portal (customers, verification, fraud, disputes)
+- [x] **08 — Employee portal** (`/employee`: separate responsive operations layout, role-aware demo navigation, customer statistics/search/profiles, verification queue with mock approve/reject actions, and operational activity)
 - [ ] 09 — Super admin portal (employees, monitoring, fraud rules, audit logs)
 
 ## Disclaimer
