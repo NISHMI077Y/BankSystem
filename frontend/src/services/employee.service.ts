@@ -60,6 +60,11 @@ function copyCustomer(customer: EmployeeCustomer): EmployeeCustomer {
   return { ...customer };
 }
 
+/** Synchronous customer snapshot for related modules such as fraud investigations. */
+export function listEmployeeCustomersSync(): EmployeeCustomer[] {
+  return customers.map(copyCustomer);
+}
+
 function copyVerification(
   verification: CustomerVerification,
 ): CustomerVerification {

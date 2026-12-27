@@ -57,7 +57,18 @@ Reusable shadcn/ui-style components live in `frontend/src/components/ui/`.
 - [x] **06b — Budget management & savings goals** (monthly category budgets with derived spending, edit/history and limit warnings; savings goals with LKR progress, simulated contributions and completion states)
 - [x] **07 — AI banking assistant** (`/assistant`: deterministic mock chat, suggested questions, conversation history, clear/retry states, responsive design, and informational-only guardrails)
 - [x] **08 — Employee portal** (`/employee`: separate responsive operations layout, role-aware demo navigation, customer statistics/search/profiles, verification queue with mock approve/reject actions, and operational activity)
-- [ ] 09 — Super admin portal (employees, monitoring, fraud rules, audit logs)
+- [x] **09 — Fraud investigation module** (`/employee/fraud` and `/employee/fraud/:alertId`: fictional alert filtering, mock 0–100 risk/classification display, suspicious transactions, customer context, investigation notes, and mock review actions)
+- [ ] 10 — Super admin portal (employees, monitoring, fraud rules, audit logs)
+
+### Fraud prototype integration boundary
+
+The fraud UI uses the transport-neutral contract in `frontend/src/services/fraud.service.ts`.
+The current implementation is an in-memory mock adapter; a future Spring Boot backend can
+replace it with an authorized API adapter without changing the reusable components. Risk
+scores and Low/Medium/High/Critical classifications come from `frontend/src/mocks/fraud.mock.ts`.
+They are demo-supplied values, not output from a financial-crime detection algorithm. The
+employee role selector and navigation are presentational only; real access and review actions
+require backend authorization.
 
 ## Disclaimer
 
