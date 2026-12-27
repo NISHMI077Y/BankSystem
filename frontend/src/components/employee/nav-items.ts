@@ -1,5 +1,6 @@
 import {
   LayoutDashboard,
+  ShieldAlert,
   ShieldCheck,
   Users,
   type LucideIcon,
@@ -37,6 +38,12 @@ export const EMPLOYEE_NAV_ITEMS: EmployeeNavItem[] = [
     path: "/employee/verifications",
     icon: ShieldCheck,
     roles: ["operations"],
+  },
+  {
+    label: "Fraud alerts",
+    path: "/employee/fraud",
+    icon: ShieldAlert,
+    roles: ["operations", "relationship_manager"],
   },
 ];
 

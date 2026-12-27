@@ -17,6 +17,8 @@ import EmployeeDashboardPage from "@/pages/employee/EmployeeDashboardPage";
 import EmployeeCustomersPage from "@/pages/employee/EmployeeCustomersPage";
 import EmployeeCustomerDetailsPage from "@/pages/employee/EmployeeCustomerDetailsPage";
 import EmployeeVerificationsPage from "@/pages/employee/EmployeeVerificationsPage";
+import FraudAlertsPage from "@/pages/employee/FraudAlertsPage";
+import FraudAlertDetailsPage from "@/pages/employee/FraudAlertDetailsPage";
 import BudgetsPage from "@/pages/budgets/BudgetsPage";
 import NewBudgetPage from "@/pages/budgets/NewBudgetPage";
 import SavingsPage from "@/pages/savings/SavingsPage";
@@ -59,6 +61,11 @@ export default function App() {
               element={<EmployeeCustomerDetailsPage />}
             />
             <Route path="verifications" element={<EmployeeVerificationsPage />} />
+            <Route path="fraud" element={<FraudAlertsPage />} />
+            <Route
+              path="fraud/:alertId"
+              element={<FraudAlertDetailsPage />}
+            />
           </Route>
 
           <Route element={<DashboardLayout />}>
