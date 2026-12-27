@@ -12,6 +12,11 @@ import AccountActivityPage from "@/pages/accounts/AccountActivityPage";
 import AccountStatementsPage from "@/pages/accounts/AccountStatementsPage";
 import AnalyticsPage from "@/pages/analytics/AnalyticsPage";
 import AssistantPage from "@/pages/assistant/AssistantPage";
+import { EmployeeLayout } from "@/components/employee/EmployeeLayout";
+import EmployeeDashboardPage from "@/pages/employee/EmployeeDashboardPage";
+import EmployeeCustomersPage from "@/pages/employee/EmployeeCustomersPage";
+import EmployeeCustomerDetailsPage from "@/pages/employee/EmployeeCustomerDetailsPage";
+import EmployeeVerificationsPage from "@/pages/employee/EmployeeVerificationsPage";
 import BudgetsPage from "@/pages/budgets/BudgetsPage";
 import NewBudgetPage from "@/pages/budgets/NewBudgetPage";
 import SavingsPage from "@/pages/savings/SavingsPage";
@@ -43,6 +48,18 @@ export default function App() {
           <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/mfa-verification" element={<MfaVerificationPage />} />
+
+          {/* Separate employee operations portal */}
+          <Route path="/employee" element={<EmployeeLayout />}>
+            <Route index element={<Navigate to="dashboard" replace />} />
+            <Route path="dashboard" element={<EmployeeDashboardPage />} />
+            <Route path="customers" element={<EmployeeCustomersPage />} />
+            <Route
+              path="customers/:customerId"
+              element={<EmployeeCustomerDetailsPage />}
+            />
+            <Route path="verifications" element={<EmployeeVerificationsPage />} />
+          </Route>
 
           <Route element={<DashboardLayout />}>
             <Route path="/dashboard" element={<DashboardPage />} />
