@@ -12,6 +12,13 @@ import AccountActivityPage from "@/pages/accounts/AccountActivityPage";
 import AccountStatementsPage from "@/pages/accounts/AccountStatementsPage";
 import AnalyticsPage from "@/pages/analytics/AnalyticsPage";
 import AssistantPage from "@/pages/assistant/AssistantPage";
+import { AdminLayout } from "@/components/admin/AdminLayout";
+import { AdminUserDirectoryPage } from "@/pages/admin/AdminUserDirectoryPage";
+import { AdminUserDetailsPage } from "@/pages/admin/AdminUserDetailsPage";
+import AdminDashboardPage from "@/pages/admin/AdminDashboardPage";
+import AdminRolesPage from "@/pages/admin/AdminRolesPage";
+import AdminAuditLogsPage from "@/pages/admin/AdminAuditLogsPage";
+import AdminSystemMonitoringPage from "@/pages/admin/AdminSystemMonitoringPage";
 import { EmployeeLayout } from "@/components/employee/EmployeeLayout";
 import EmployeeDashboardPage from "@/pages/employee/EmployeeDashboardPage";
 import EmployeeCustomersPage from "@/pages/employee/EmployeeCustomersPage";
@@ -50,6 +57,34 @@ export default function App() {
           <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/mfa-verification" element={<MfaVerificationPage />} />
+
+          {/* Separate super admin portal */}
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<Navigate to="dashboard" replace />} />
+            <Route path="dashboard" element={<AdminDashboardPage />} />
+            <Route
+              path="users"
+              element={<AdminUserDirectoryPage userType="customer" />}
+            />
+            <Route
+              path="users/:userId"
+              element={<AdminUserDetailsPage userType="customer" />}
+            />
+            <Route
+              path="employees"
+              element={<AdminUserDirectoryPage userType="employee" />}
+            />
+            <Route
+              path="employees/:userId"
+              element={<AdminUserDetailsPage userType="employee" />}
+            />
+            <Route path="roles" element={<AdminRolesPage />} />
+            <Route path="audit-logs" element={<AdminAuditLogsPage />} />
+            <Route
+              path="system-monitoring"
+              element={<AdminSystemMonitoringPage />}
+            />
+          </Route>
 
           {/* Separate employee operations portal */}
           <Route path="/employee" element={<EmployeeLayout />}>

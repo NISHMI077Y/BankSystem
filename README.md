@@ -58,7 +58,7 @@ Reusable shadcn/ui-style components live in `frontend/src/components/ui/`.
 - [x] **07 — AI banking assistant** (`/assistant`: deterministic mock chat, suggested questions, conversation history, clear/retry states, responsive design, and informational-only guardrails)
 - [x] **08 — Employee portal** (`/employee`: separate responsive operations layout, role-aware demo navigation, customer statistics/search/profiles, verification queue with mock approve/reject actions, and operational activity)
 - [x] **09 — Fraud investigation module** (`/employee/fraud` and `/employee/fraud/:alertId`: fictional alert filtering, mock 0–100 risk/classification display, suspicious transactions, customer context, investigation notes, and mock review actions)
-- [ ] 10 — Super admin portal (employees, monitoring, fraud rules, audit logs)
+- [x] **10 — Super admin portal** (`/admin`: separate responsive administration layout, dashboard metrics and activity chart, customer/employee search and filters, user details with simulated status/role actions, role permission management, searchable audit logs, and mock system monitoring)
 
 ### Fraud prototype integration boundary
 
@@ -69,6 +69,14 @@ scores and Low/Medium/High/Critical classifications come from `frontend/src/mock
 They are demo-supplied values, not output from a financial-crime detection algorithm. The
 employee role selector and navigation are presentational only; real access and review actions
 require backend authorization.
+
+### Admin prototype integration boundary
+
+The admin UI uses the transport-neutral contract in `frontend/src/services/admin.service.ts`.
+Its current adapter is entirely in-memory: user status changes, employee role assignments,
+role permission edits, audit events, and service health are simulated. A future Spring Boot
+backend must provide authorized APIs before these controls or metrics represent real user
+administration or production monitoring.
 
 ## Disclaimer
 
